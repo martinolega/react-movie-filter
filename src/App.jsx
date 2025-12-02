@@ -19,6 +19,29 @@ function App() {
   let indexMovie = 0;
   let indexGenre = 0; //Just in case I decide to make the genres dynamic
 
+  const genreList = [];
+
+  genreList.push("");
+
+  for(let i = 0, found = false; i < movies.length; i++)
+  {
+    for(let j = 0; j < i; j++)
+    {
+      if(movies[j].genre === movies[i].genre)
+      {
+        found = true;
+      }
+    }
+
+    if(found === false && movies[i].genre != "")
+    {
+      genreList.push(movies[i].genre);
+      indexGenre++;
+    }
+  }
+
+  console.log(genreList);
+
   useEffect(() => {
     if(genre === "")
     {
@@ -38,11 +61,9 @@ function App() {
         <select
           value={genre}
           onChange={(event) => setGenre(event.target.value)}>
-            <option value=""></option>
-            <option value="Fantascienza">Fantascienza</option>
-            <option value="Thriller">Thriller</option>
-            <option value="Romantico">Romantico</option>
-            <option value="Azione">Azione</option>
+            {genreList.map((genre) => (
+              <option value={genre} key={indexGenre++}>{genre}</option>
+            ))}
         </select>
       </div>
       <br />
